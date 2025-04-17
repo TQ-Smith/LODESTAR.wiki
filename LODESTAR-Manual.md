@@ -62,7 +62,7 @@ Options:
 
 ## Output Files
 
-**lodestar** produces three output files: a log file, a file with the "_summary.tsv" suffix, and a file with the "_windows.json" suffix. The log file contains progress updates as the program runs, the summary file contains the covariance and Procrustes statistic for each window, and the windows file contains the information included in the summary file in addition to the dimension reduced points for each window, as well as the parameters used to run **lodestar**. 
+**lodestar** produces three output files: a log file, a file with the "_summary.tsv" suffix, and a file with the "_windows.json" suffix. The log file contains progress updates for the sliding window as the program runs, the summary file contains the covariance and Procrustes statistic for each window, and the windows file contains the information included in the summary file in addition to the dimension reduced points for each window, as well as the parameters used to run **lodestar**. In the windows file, the 0th window is the global window.
 
 ## Plots
 
@@ -108,6 +108,13 @@ Rscript lodestarPlots.R covar YRI_chr6_windows.json
 ### Inverted Segments
 
 ### Computing Global Only
+
+We have whole genomes of all the IBS, GBR, FIN, TSI populations from the 1000 Genomes Project in EUR.vcf.gz. We calculate only the global relatedness.
+
+```
+lodestar -i EUR.vcf.gz -o EUR_global --global --threads 4
+```
+
 
 ### References
 
