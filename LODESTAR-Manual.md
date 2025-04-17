@@ -8,7 +8,7 @@ The Pennsylvania State University
 
 Precompiled executables are found in the /bin directory of the git repo.
 
-### Linux
+### Building on Linux
 
 Run command in LODESTAR directory:
 
@@ -18,7 +18,7 @@ make
 
 The compiled executable will be in the /bin directory.
 
-### MacOS
+### Building on MacOS
 
 Ensure gcc is installed using homebrew. Run command in LODESTAR directory:
 
@@ -83,13 +83,27 @@ print w                Prints the coordinates of the w'th window. Ignores <pops.
 
 ## Examples
 
-We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the /examples directory of the git repo.
+We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the /examples directory of the git repo. Decompress them before use.
 
 ### Genes that Mirror Geography
 
 ### Genes that Preserve Population Stratification
 
 ### Regions under Positive Selection
+
+We have all markers on Chromosome 6 of the YRI individuals from the 1000 Genomes Project in YRI_chr6.vcf.gz. We run **lodestar** with windows of 1000 single locus haplotypes and a step size of 500 haplotypes.
+
+```
+lodestar -i YRI_chr6.vcf.gz -o YRI_chr6 -w 1000 -s 500 --threads 2 --maf 0
+```
+
+The resulting **YRI_chr6_windows.json** file is used to create the plot below. We see a clear peak in covariance around the MHC-complex.
+
+```
+Rscript lodestarPlots.R covar YRI_chr6_windows.json 
+```
+
+![image](https://github.com/user-attachments/assets/f2ec5aab-f9b0-47ed-9f28-c578e9b19b85)
 
 ### Inverted Segments
 
@@ -102,8 +116,8 @@ The 1000 Genomes Project Consortium. (2015). A global reference for human geneti
 Nature. doi:https://doi.org/10.1038/nature15393
 
 Fuller, Z. L., Haynes, G. D., Richards, S., and Schaeffer, S. W. (2017). Genomics of natural
-populations: evolutionary forces that establish and maintain gene arrangements in *drosophila
-pseudoobscura*. Molecular Ecology. doi:https://doi.org/10.1111/mec.14381
+populations: evolutionary forces that establish and maintain gene arrangements in drosophila
+pseudoobscura. Molecular Ecology. doi:https://doi.org/10.1111/mec.14381
 ```
 
 ## Citation
