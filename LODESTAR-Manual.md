@@ -1,15 +1,109 @@
 # LODESTAR v1.0
 
+Written by T. Quinn Smith
+Principal Investigator: Zachary A. Szpiech
+The Pennsylvania State University
+
 ## Building
+
+Precompiled executables are found in the /bin directory of the git repo.
+
+### Linux
+
+Run command in LODESTAR directory:
+
+```
+make
+```
+
+The compiled executable will be in the /bin directory.
+
+### MacOS
+
+Ensure gcc is installed using homebrew. Run command in LODESTAR directory:
+
+```
+make $(CC=$(ls /opt/homebrew/bin/ | grep '^gcc-..$')
+```
+
+The compiled executable will be in the /bin directory.
 
 ## Options
 
-## Genes that Mirror Geography
+```
+Usage: lodestar [options] -w <WINDOW_SIZE> -s <STEP_SIZE> -i <input.vcf.gz> -o <outputBasename>
+Options:
+   --help                  Prints help menu and exits.
+   --version               Prints version number and exits.
+   -i file.vcf.gz          Path to input VCF file.
+   -o STR                  Output base names for files.
+   -h INT                  Number of loci in a haplotype.
+                               Default 1. Not used when --global is set.
+   -w INT                  Number of haplotypes in a window.
+                               Must be set by user. Not used when --global is set.
+   -s INT                  Number of haplotypes to increment the sliding window.
+                               Must be set by user. Not used when --global is set.
+   -k INT                  Dimension to project samples into. Must be less than number of samples.
+                               Default 2. Must be less than number of samples in VCF.
+   --threads INT           Number of threads to use in computation.
+                               Default 1
+   --dissimilarity         Compute dissimilarity between sets of points instead of similarity.
+   --noTransform           Do NOT transform points during Procrustes analysis.
+   --global                Compute only the global set of points.
+                               Ignores windowing parameters.
+   --target file.tsv       A n-by-k tsv file containing user defined coordinates to use in Procrustes analysis.
+   --maf DOUBLE            Drops biallelic VCF records with a MAF less than threshold.
+                               Default 0.05
+   --afMissing DOUBLE      Drops VCF records with fraction of genotypes missing greater than threshold.
+                               Default 0.1
+   --gap INT               Drops window if window covers more than gap value in basepairs.
+                               Default 1000000
+```
 
-## Genes that Preserve Population Stratification
+## Output Files
 
-## Regions under Positive Selection
+**lodestar** produces three output files: a log file, a file with the "_summary.tsv" suffix, and a file with the "_windows.json" suffix. The log file contains progress updates as the program runs, the summary file contains the covariance and Procrustes statistic for each window, and the windows file contains the information included in the summary file in addition to the dimension reduced points for each window, as well as the parameters used to run **lodestar**. 
 
-## Inverted Segments
+## Plots
+
+**lodestar** comes with an R-script **lodestarPlots.R** that accepts the .json file created by a run of **lodestar** to useful plots. An optional pops.txt file can be supplied, containing the population name of the i'th sample on the i'th line of the file. The populations are used for coloring samples with the **mds** and **axis** options. The R-script should be easy to edit for your analyses.
+
+```
+Usage: Rscript lodestarPlots.R [option] <windows.json> (<pops.txt>)
+       <windows.json> is the JSON file produced by LODESTAR.
+       <pops.txt> is optional. Labels sample by population.
+option:
+-------
+mds w i j              Plot component j v. component i of the w'th window.
+axis i                 Plot the i'th component along the genome for each sample.
+tvals                  Plot the t-statistic along the genome. Ignores <pops.txt>.
+covar                  Plot the variance along the genome. Ignores <pops.txt>.
+print w                Prints the coordinates of the w'th window. Ignores <pops.txt>.
+```
+
+## Examples
+
+We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the /examples directory of the git repo.
+
+### Genes that Mirror Geography
+
+### Genes that Preserve Population Stratification
+
+### Regions under Positive Selection
+
+### Inverted Segments
+
+### Computing Global Only
+
+### References
+
+```
+The 1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. 
+Nature. doi:https://doi.org/10.1038/nature15393
+
+Fuller, Z. L., Haynes, G. D., Richards, S., and Schaeffer, S. W. (2017). Genomics of natural
+populations: evolutionary forces that establish and maintain gene arrangements in *drosophila
+pseudoobscura*. Molecular Ecology. doi:https://doi.org/10.1111/mec.14381
+```
 
 ## Citation
