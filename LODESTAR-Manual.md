@@ -109,6 +109,28 @@ Rscript lodestarPlots.R covar YRI_chr6_windows.json
 
 ### Inverted Segments
 
+Consider Chromosome 3 from Fuller et al. We create a VCF file with the samples from the AR, CH, PP, ST, and SL populations and name is dpse3_subset.vcf.gz. Also, we store the population labels for each sample in dpse3_subset_labels.txt. We run **lodestar** using non-overlapping, 1000 single locus haplotype windows. We do not transform the local relatedness plots during Procrustes analysis because we want to observe the variation in the first component along the genome for each sample. 
+
+```
+lodestar -i dpse3_subset.vcf.gz -o dpse3_subset -w 1000 -s 1000 --noTransform
+```
+
+The output file is **dpse3_subset_windows.json**. First, we graph the first component for each sample along Chromosome 3 and color each sample according to population. We omit the vertical bars that indicate breakpoint positions to maintain simplicity.
+
+```
+Rscript lodestarPlots.R axis 1 dpse3_subset_windows.json dpse3_subset_labels.txt
+```
+
+![image](https://github.com/user-attachments/assets/98d88471-9414-44b7-86bd-05af81e2db8e)
+
+Next, we graph the covariance of each relatedness plot along Chromosome 3. 
+
+```
+Rscript lodestarPlots.R covar dpse3_subset_windows.json
+```
+
+![image](https://github.com/user-attachments/assets/23405153-a88d-462d-83f4-3a0d7d237a46)
+
 ### Computing Global Only
 
 ### References
