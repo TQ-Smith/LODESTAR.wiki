@@ -133,6 +133,13 @@ We omit the vertical bars that indicate breakpoint positions to maintain simplic
 
 ### Computing Global Only
 
+In many cases, we may just be interested in the genome-wide relatedness plot. We disable windowing and only calculate the genome-wide relatedness plot with the **--global** option. We show how to calculate the global genome-wide relatedness plot with **lodestar** from the set of European samples, and then, we plot the MDS plot with the samples colored according to population. 
+```
+lodestar -i EUR.vcf.gz -o EUR_global --global --threads 4 --target EUR_target.tsv
+Rscript lodestarPlots.R mds 0 1 2 EUR_global_windows.json EUR_labels.txt
+```
+![image](https://github.com/user-attachments/assets/bd22b444-2486-44e2-8053-bad9368b3c96)
+
 ### References
 
 ```
