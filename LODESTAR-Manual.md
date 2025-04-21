@@ -1,7 +1,9 @@
 # LODESTAR v1.0
 
 Written by T. Quinn Smith
+
 Principal Investigator: Zachary A. Szpiech
+
 The Pennsylvania State University
 
 ## Building
@@ -16,7 +18,7 @@ Run command in LODESTAR directory:
 make
 ```
 
-The compiled executable will be in the /bin directory.
+The compiled executable will be in the **/bin** directory.
 
 ### Building on MacOS
 
@@ -108,13 +110,6 @@ Rscript lodestarPlots.R covar YRI_chr6_windows.json
 ### Inverted Segments
 
 ### Computing Global Only
-
-We have whole genomes of all the IBS, GBR, FIN, TSI populations from the 1000 Genomes Project in EUR.vcf.gz. We calculate only the global relatedness.
-
-```
-lodestar -i EUR.vcf.gz -o EUR_global --global --threads 4
-```
-
 
 ### References
 
