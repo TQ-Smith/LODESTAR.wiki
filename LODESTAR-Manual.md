@@ -108,26 +108,6 @@ Rscript lodestarPlots.R sigma YRI_chr6_windows.json
 
 ### Inverted Segments
 
-Consider Chromosome 3 from Fuller et al. We create a VCF file with the samples from the AR, CH, PP, ST, and SL populations and name is dpse3_subset.vcf.gz. Also, we store the population labels for each sample in dpse3_subset_labels.txt. We run **lodestar** using non-overlapping, 1000 single locus haplotype windows. We do not transform the local relatedness plots during Procrustes analysis because we want to observe the variation in the first component along the genome for each sample. 
-
-```
-lodestar -i dpse3_subset.vcf.gz -o dpse3_subset -w 1000 -s 1000 --noTransform
-```
-
-The output file is **dpse3_subset_windows.json**. First, we graph the first component for each sample along Chromosome 3 and color each sample according to population.
-
-```
-Rscript lodestarPlots.R axis 1 dpse3_subset_windows.json dpse3_subset_labels.txt
-```
-
-Next, we graph the covariance of each local plot along Chromosome 3. 
-
-```
-Rscript lodestarPlots.R covar dpse3_subset_windows.json
-```
-
-We omit the vertical bars that indicate breakpoint positions to maintain simplicity. We see clear evidence of inverted segments in both graphs.
-
 ### Computing Global Only
 
 In many cases, we may just be interested in the genome-wide relatedness plot. We disable windowing and only calculate the genome-wide relatedness plot with the **--global** option. We show how to calculate the global genome-wide relatedness plot with **lodestar** from the set of European samples, and then, we plot the MDS plot with the samples colored according to population. 
