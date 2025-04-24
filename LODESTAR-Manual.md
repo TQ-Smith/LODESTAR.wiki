@@ -85,25 +85,26 @@ print w                Prints the coordinates of the w'th window. Ignores <pops.
 
 ## Examples
 
-We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the /examples directory of the git repo. Decompress them before use.
+We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the /examples directory of the git repo. They must be decompressed before use.
 
-### Genes that Mirror Geography
+### Regions that Mirror Geography
 
-### Genes that Preserve Population Stratification
+### Regions that Preserve Population Stratification
 
-### Regions under Positive Selection
+### Regions Lacking Structure
 
-We have all markers on Chromosome 6 of the YRI individuals from the 1000 Genomes Project in YRI_chr6.vcf.gz. We run **lodestar** with windows of 1000 single locus haplotypes and a step size of 500 haplotypes.
+We have all markers on Chromosome 6 of the YRI individuals from the 1000 Genomes Project in YRI_chr6.vcf.gz. We run **lodestar** with windows of 1000 loci and a step size of 500 loci.
 
 ```
 lodestar -i YRI_chr6.vcf.gz -o YRI_chr6 -w 1000 -s 500 --threads 2 --maf 0
 ```
 
-The resulting **YRI_chr6_windows.json** file is used to create the plot below. We see a clear peak in covariance around the MHC-complex.
+The resulting **YRI_chr6_windows.json** file is used to create the plot below. We see a clear peak in sigma around the MHC-complex.
 
 ```
-Rscript lodestarPlots.R covar YRI_chr6_windows.json 
+Rscript lodestarPlots.R sigma YRI_chr6_windows.json 
 ```
+![image](https://github.com/user-attachments/assets/64a761be-0522-49ec-b901-0b5748282fe6)
 
 ### Inverted Segments
 
