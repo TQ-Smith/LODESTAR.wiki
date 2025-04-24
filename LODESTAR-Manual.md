@@ -135,6 +135,7 @@ In many cases, we may just be interested in the genome-wide relatedness plot. We
 lodestar -i EUR.vcf.gz -o EUR_global --global --threads 4 --target EUR_target.tsv
 Rscript lodestarPlots.R mds 0 1 2 EUR_global_windows.json EUR_labels.txt
 ```
+![image](https://github.com/user-attachments/assets/664eb73b-a81a-4173-917e-0ef3d5f042b5)
 
 ### References
 
