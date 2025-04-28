@@ -77,6 +77,8 @@ Usage: Rscript lodestarPlots.R [option] <windows.json> (<pops.txt>)
 option:
 -------
 mds w i j              Plot component j v. component i of the w'th window.
+targ i j               Plot the centered and normalized components j v. i  of
+                           points Procrustes is performed against.
 axis i                 Plot the i'th component along the genome for each sample.
 tvals                  Plot the t-statistic along the genome. Ignores <pops.txt>.
 sigma                  Plot sigma along the genome. Ignores <pops.txt>.
@@ -89,7 +91,77 @@ We provide examples of **lodestar**'s major use cases. The **lodestar** output f
 
 ### Regions that Mirror Geography
 
+We have all 99 FIN samples, 91 GBR samples, 107 IBS samples, and 107 TSI samples from the 1000 Genomes Project in EUR.vcf.gz. We obtained the centroids of the four countries in latitude and longitude and converted them to Cartesian coordinates. For each sample, we store the samples'  corresponding Cartesian position in EUR_target.tsv. The population labels are stored in EUR_labels.txt. 
+
+We run **lodestar** in non-overlapping, 1000 loci windows.
+
+```
+lodestar -i EUR.vcf.gz -o EUR_geo -w 1000 -s 1000 --threads 4 --target EUR_target.tsv
+```
+
+The resulting files are **EUR_geo_windows.json** and **EUR_geo_summary.tsv**. 
+
+We view the centered and normalized Cartesian coordinates from EUR_target.tsv that will be used in Procrustes analysis.
+
+```
+Rscript lodestarPlots.R targ 1 2 EUR_geo_windows.json EUR_labels.txt
+```
+![image](https://github.com/user-attachments/assets/6d430be2-97b8-45c4-9990-5bfcce9191e2)
+
+We visualize the Procrustes statistic along the genome with the following command.
+
+```
+Rscript lodestarPlots.R tvals EUR_geo_windows.json
+```
+![image](https://github.com/user-attachments/assets/45fab13a-1472-4516-bbe6-30d657962c2f)
+
+The window with the highest Procrustes statistic is located on Chromosome 15 and belongs to window 6236.
+
+```
+# sort -n -k 9 -r EUR_geo_summary.tsv | head -n 5
+6236	25	chr15	27980202	28766518	1000	1000	9.781543	0.334417
+5287	365	chr11	129570381	129865782	1000	1000	11.246692	0.297216
+1889	124	chr4	38610560	38878328	1000	1000	14.742682	0.281424
+7002	116	chr18	47398665	47777086	1000	1000	11.500504	0.270775
+205	205	chr1	80635918	80932754	1000	1000	11.455091	0.269193
+```
+
+We plot the first two axes of the 6236'th window.
+
+```
+Rscript lodestarPlots.R mds 6236 1 2 EUR_geo_windows.json EUR_labels.txt 
+```
+![image](https://github.com/user-attachments/assets/7cd32298-6030-4522-9366-fde0429f0930)
+
 ### Regions that Preserve Population Stratification
+
+By default **LODESTAR** performs Procrustes analysis against the genome-wide plot of relatedness. This identifies windows that preserve population stratification. Working off of the example above, we locate windows that preserve stratification between our group of European samples.
+
+```
+lodestar -i EUR.vcf.gz -o EUR -w 1000 -s 1000 --threads 4
+```
+
+The resulting files are **EUR_windows.json** and **EUR_summary.tsv**. 
+
+We visualize the genome-wide relatedness plot.
+
+```
+Rscript lodestarPlots.R mds 0 1 2 EUR_windows.json EUR_labels.txt
+```
+![image](https://github.com/user-attachments/assets/dd53f34b-94e3-4869-bc7e-a04e4ce7ed8e)
+
+We locate the window most similar to the genome-wide plot of relatedness.
+
+```
+# sort -n -k 9 -r EUR_summary.tsv | head -n 5
+6236	25	chr15	27980202	28766518	1000	1000	9.781543	0.341530
+953	360	chr2	135538481	136176553	1000	1000	16.999894	0.308006
+951	358	chr2	134470079	134948720	1000	1000	14.859346	0.295844
+6785	116	chr17	46117255	46241046	1000	1000	21.317265	0.290013
+5287	365	chr11	129570381	129865782	1000	1000	11.246692	0.289944
+```
+
+The most similar local plot of relatedness to the genome-wide plot or relatedness is the 6236'th window. This is the same window as the above example, which is unsurprising since the genome-wide relatedness plot is very similar to the Cartesian representation of the geographic relatedness of the samples.
 
 ### Regions Lacking Structure
 
@@ -108,6 +180,19 @@ Rscript lodestarPlots.R sigma YRI_chr6_windows.json
 
 ### Inverted Segments
 
+The 8 samples from the Standard (ST) and the 14 samples from the Arrowhead (AR) arrangements provided in Fuller et al. are in a VCF file AR_ST.vcf.gz. The two populations differ by one inverted segment. We run **lodestar** in non-overlapping, 100 loci windows without the Procrustes transform.
+
+```
+lodestar -i AR_ST.vcf.gz -o AR_ST -w 100 -s 100 --noTransform
+```
+
+The resulting file **AR_ST_windows.json** is used to create the plot below. We see clear separation between the two populations in the plot. Population labels are stored in **AR_ST_labels.txt**. We superimposed vertical black bars to indicate the inversion's breakpoints.
+
+```
+Rscript lodestarPlots.R axis 1 AR_ST_windows.json AR_ST_labels.txt 
+``` 
+![image](https://github.com/user-attachments/assets/af1eeb3b-0181-49fa-9f19-4c456fc80daa)
+
 ### Computing Global Only
 
 In many cases, we may just be interested in the genome-wide relatedness plot. We disable windowing and only calculate the genome-wide relatedness plot with the **--global** option. We show how to calculate the global genome-wide relatedness plot with **lodestar** from the set of European samples, and then, we plot the MDS plot with the samples colored according to population. 
@@ -122,6 +207,8 @@ Rscript lodestarPlots.R mds 0 1 2 EUR_global_windows.json EUR_labels.txt
 ```
 The 1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. 
 Nature. doi:https://doi.org/10.1038/nature15393
+
+https://github.com/gavinr/world-countries-centroids
 
 Fuller, Z. L., Haynes, G. D., Richards, S., and Schaeffer, S. W. (2017). Genomics of natural
 populations: evolutionary forces that establish and maintain gene arrangements in drosophila
