@@ -22,7 +22,13 @@ The compiled executable will be in the **/bin** directory.
 
 ### Building on MacOS
 
-Ensure gcc is installed using homebrew. Run command in LODESTAR directory:
+Ensure homebrew is install on macos. Then, install gcc:
+
+```
+brew install gcc
+```
+
+ Run command in LODESTAR directory:
 
 ```
 make $(CC=$(ls /opt/homebrew/bin/ | grep '^gcc-..$')
