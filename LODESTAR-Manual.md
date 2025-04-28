@@ -31,7 +31,7 @@ brew install gcc
  Run command in LODESTAR directory:
 
 ```
-make $(CC=$(ls /opt/homebrew/bin/ | grep '^gcc-..$')
+make CC=$(ls /opt/homebrew/bin/ | grep '^gcc-..$')
 ```
 
 The compiled executable will be in the /bin directory.
