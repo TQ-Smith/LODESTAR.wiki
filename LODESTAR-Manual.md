@@ -8,7 +8,7 @@ The Pennsylvania State University
 
 ## Building
 
-Precompiled executables are found in the **/bin** directory of the git repo.
+Precompiled executables are found in the **bin/** directory of the git repo.
 
 ### Building on Linux
 
@@ -18,7 +18,7 @@ Run command in LODESTAR directory:
 make
 ```
 
-The compiled executable will be in the **/bin** directory.
+The compiled executable will be in the **bin/** directory.
 
 ### Building on MacOS
 
@@ -34,7 +34,7 @@ brew install gcc
 make CC=$(ls /opt/homebrew/bin/ | grep '^gcc-..$')
 ```
 
-The compiled executable will be in the /bin directory.
+The compiled executable will be in the **bin/** directory.
 
 ## Options
 
@@ -46,10 +46,10 @@ Options:
    -i file.vcf.gz          Path to input VCF file.
    -o STR                  Output base names for files.
    -h INT                  Number of loci in a haplotype.
-                               Default 1. Not used when --global is set.
-   -w INT                  Number of haplotypes in a window.
+                               Default 1.
+   -w INT                  <WINDOW_SIZE> Number of haplotypes in a window.
                                Must be set by user. Not used when --global is set.
-   -s INT                  Number of haplotypes to increment the sliding window.
+   -s INT                  <STEP_SIZE> Number of haplotypes to increment the sliding window.
                                Must be set by user. Not used when --global is set.
    -k INT                  Dimension to project samples into. Must be less than number of samples.
                                Default 2. Must be less than number of samples in VCF.
@@ -59,7 +59,9 @@ Options:
    --noTransform           Do NOT transform points during Procrustes analysis.
    --global                Compute only the global set of points.
                                Ignores windowing parameters.
-   --target file.tsv       A n-by-k tsv file containing user defined coordinates to use in Procrustes analysis.
+   --target file.tsv       A n-by-k tsv file containing user defined coordinates.
+                               All local relatedness plots will be compared to this set of points in
+                               Procrustes analysis.
    --maf DOUBLE            Drops biallelic VCF records with a MAF less than threshold.
                                Default 0.05
    --afMissing DOUBLE      Drops VCF records with fraction of genotypes missing greater than threshold.
@@ -93,7 +95,7 @@ print w                Prints the coordinates of the w'th window. Ignores <pops.
 
 ## Examples
 
-We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the /examples directory of the git repo. They must be decompressed before use.
+We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the **examples/** directory of the git repo. They must be decompressed before use.
 
 ### Regions that Mirror Geography
 
