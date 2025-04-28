@@ -161,7 +161,13 @@ We locate the window most similar to the genome-wide plot of relatedness.
 5287	365	chr11	129570381	129865782	1000	1000	11.246692	0.289944
 ```
 
-The most similar local plot of relatedness to the genome-wide plot or relatedness is the 6236'th window. This is the same window as the above example, which is unsurprising since the genome-wide relatedness plot is similar to the Cartesian representation of the geographic relatedness of the samples. This is reflected in the Procrustes statistic between the genome-wide relatedness plot and the country centroids begin 0.911.
+The most similar local plot of relatedness to the genome-wide plot or relatedness is the 6236'th window. This is the same window as the above example, which is unsurprising since the genome-wide relatedness plot is similar to the Cartesian representation of the geographic relatedness of the samples. This is reflected in the Procrustes statistic between the genome-wide relatedness plot and the country centroids begin 0.911. Below we show the genome-wide relatedness plot Procrustes transformed onto the geographic relatedness plot.
+
+```
+Rscript lodestarPlots.R mds 0 1 2 EUR_geo_windows.json EUR_labels.txt
+```
+![image](https://github.com/user-attachments/assets/e0afe8ec-140c-43e0-a0dc-5139e51cacc2)
+
 
 ### Regions Lacking Structure
 
