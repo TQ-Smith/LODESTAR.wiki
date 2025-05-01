@@ -208,7 +208,7 @@ We run lodestar in non-overlapping, 100 loci windows without the Procrustes tran
 lodestar -i AR_ST.vcf.gz -o AR_ST -w 100 -s 100 --noTransform --maf 0
 ```
 
-We see clear separation between the two populations in the plot. Population labels are stored in AR_ST_labels.txt. We superimpose the breakpoints of the inverted segment in the plot.
+We see separation between the two populations in the plot; however, the inferred differentiation extends beyond the boundaries of the inversion breakpoints. Population labels are stored in AR_ST_labels.txt. We superimpose the breakpoints of the inverted segment in the plot.
 
 ```
 Rscript lodestarPlots.R axis 1 AR_ST_windows.json AR_ST_labels.txt 
