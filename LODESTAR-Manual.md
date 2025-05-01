@@ -202,7 +202,7 @@ Rscript lodestarPlots.R mds 134 1 2 EUR_40_windows.json EUR_40_labels.txt
 
 ### Inverted Segments
 
-We run lodestar in non-overlapping, 100 loci windows without the Procrustes transform.
+We run lodestar in non-overlapping, 100 loci windows without the Procrustes transform. Setting MAF to 0, we only exclude monomorphic sites.
 
 ```
 lodestar -i AR_ST.vcf.gz -o AR_ST -w 100 -s 100 --noTransform --maf 0
