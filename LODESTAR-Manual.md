@@ -95,34 +95,29 @@ print w                Prints the coordinates of the w'th window. Ignores <pops.
 
 ## Examples
 
-We provide examples of **lodestar**'s major use cases. The **lodestar** output files for the examples below can be found in the **examples/** directory of the git repo. They must be decompressed before use.
+We provide examples of **lodestar**'s major use cases. We provide two example VCF files: **EUR_40_chr6.vcf.gz** and inv.vcf.gz. Both are found in the **examples/** directory of the git repo. **EUR_40_chr6.vcf.gz** contains 10 samples from the FIN, GBR, IBS, and TSI populations respectively. It is accompanied by **EUR_40_labels.txt**, which associates each sample with their respective population, and **EUR_40_target.tsv**, which associates each sample with the centroid of their country of origin in Cartesian coordinates. The script **create_eur.sh** was used to create the three files. The file **inv_vcf.gz** contains a simulated inversion using SLiMv4. The file defines a 100MB region and 100 samples. Half of the samples possess the inversion which spans 20MB in the center of the region.
 
 ### Regions that Mirror Geography
-
-We have all 99 FIN samples, 91 GBR samples, 107 IBS samples, and 107 TSI samples from the 1000 Genomes Project in EUR.vcf.gz. We obtained the centroids of the four countries in latitude and longitude and converted them to Cartesian coordinates. For each sample, we store the samples'  corresponding Cartesian position in EUR_target.tsv. The population labels are stored in EUR_labels.txt. 
 
 We run **lodestar** in non-overlapping, 1000 loci windows.
 
 ```
-lodestar -i EUR.vcf.gz -o EUR_geo -w 1000 -s 1000 --threads 4 --target EUR_target.tsv
+lodestar -i EUR_40_chr6.vcf.gz -o EUR_40_geo -w 1000 -s 1000 --threads 4 --target EUR_40_target.tsv
 ```
 
-The resulting files are **EUR_geo_windows.json** and **EUR_geo_summary.tsv**. 
+The resulting files are **EUR_40_geo_windows.json** and **EUR_40_geo_summary.tsv**. 
 
-We view the centered and normalized Cartesian coordinates from EUR_target.tsv that will be used in Procrustes analysis.
+We view the centered and normalized Cartesian coordinates from EUR_40_target.tsv that will be used in Procrustes analysis.
 
 ```
 Rscript lodestarPlots.R targ 1 2 EUR_geo_windows.json EUR_labels.txt
 ```
-![image](https://github.com/user-attachments/assets/6d430be2-97b8-45c4-9990-5bfcce9191e2)
 
 We visualize the Procrustes statistic along the genome with the following command.
 
 ```
 Rscript lodestarPlots.R tvals EUR_geo_windows.json
 ```
-![image](https://github.com/user-attachments/assets/45fab13a-1472-4516-bbe6-30d657962c2f)
-
 The window with the highest Procrustes statistic is located on Chromosome 15 and belongs to window 6236.
 
 ```
@@ -139,7 +134,6 @@ We plot the first two axes of the 6236'th window.
 ```
 Rscript lodestarPlots.R mds 6236 1 2 EUR_geo_windows.json EUR_labels.txt 
 ```
-![image](https://github.com/user-attachments/assets/7cd32298-6030-4522-9366-fde0429f0930)
 
 ### Regions that Preserve Population Stratification
 
@@ -156,7 +150,6 @@ We visualize the genome-wide relatedness plot.
 ```
 Rscript lodestarPlots.R mds 0 1 2 EUR_windows.json EUR_labels.txt
 ```
-![image](https://github.com/user-attachments/assets/dd53f34b-94e3-4869-bc7e-a04e4ce7ed8e)
 
 We locate the window most similar to the genome-wide plot of relatedness.
 
@@ -174,8 +167,6 @@ The most similar local plot of relatedness to the genome-wide plot or relatednes
 ```
 Rscript lodestarPlots.R mds 0 1 2 EUR_geo_windows.json EUR_labels.txt
 ```
-![image](https://github.com/user-attachments/assets/e0afe8ec-140c-43e0-a0dc-5139e51cacc2)
-
 
 ### Regions Lacking Structure
 
@@ -190,11 +181,10 @@ The resulting **YRI_chr6_windows.json** file is used to create the plot below. W
 ```
 Rscript lodestarPlots.R sigma YRI_chr6_windows.json 
 ```
-![image](https://github.com/user-attachments/assets/64a761be-0522-49ec-b901-0b5748282fe6)
 
 ### Inverted Segments
 
-The 8 samples from the Standard (ST) and the 14 samples from the Arrowhead (AR) arrangements provided in Fuller et al. are in a VCF file AR_ST.vcf.gz. The two populations differ by one inverted segment. We run **lodestar** in non-overlapping, 100 loci windows without the Procrustes transform.
+We run **lodestar** in non-overlapping, 100 loci windows without the Procrustes transform.
 
 ```
 lodestar -i AR_ST.vcf.gz -o AR_ST -w 100 -s 100 --noTransform
@@ -205,7 +195,6 @@ The resulting file **AR_ST_windows.json** is used to create the plot below. We s
 ```
 Rscript lodestarPlots.R axis 1 AR_ST_windows.json AR_ST_labels.txt 
 ``` 
-![image](https://github.com/user-attachments/assets/af1eeb3b-0181-49fa-9f19-4c456fc80daa)
 
 ### Computing Global Only
 
@@ -223,9 +212,8 @@ Nature. doi:https://doi.org/10.1038/nature15393
 
 https://github.com/gavinr/world-countries-centroids
 
-Fuller, Z. L., Haynes, G. D., Richards, S., and Schaeffer, S. W. (2017). Genomics of natural
-populations: evolutionary forces that establish and maintain gene arrangements in drosophila
-pseudoobscura. Molecular Ecology. doi:https://doi.org/10.1111/mec.14381
+Haller, B. C., & Messer, P. W. (2023). SLiM 4: multispecies eco-evolutionary modeling. 
+The American Naturalist, 201(5), E127-E139.
 ```
 
 ## Citation
