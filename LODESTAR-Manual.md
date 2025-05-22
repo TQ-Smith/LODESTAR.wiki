@@ -112,32 +112,32 @@ We view the centered and normalized Cartesian coordinates from EUR_40_target.tsv
 ```
 Rscript lodestarPlots.R targ 1 2 EUR_40_geo_windows.json EUR_40_labels.txt
 ```
-![image](https://github.com/user-attachments/assets/fca94b8b-4fe3-49ad-8650-48b531085ca1)
+![image](https://github.com/user-attachments/assets/2fc34316-1ad8-4f7a-80a3-f8e2195f2325)
 
 We visualize the Procrustes statistic along the segment with the following command.
 
 ```
 Rscript lodestarPlots.R tvals EUR_40_geo_windows.json
 ```
-![image](https://github.com/user-attachments/assets/31920ca2-8c1e-471b-b907-e75d59a67a03)
+![image](https://github.com/user-attachments/assets/e5ce0bbe-fb92-429d-9eb0-4d7e7043e370)
 
-The window with the highest Procrustes statistic is located on Chromosome 15 and belongs to window 6236.
+The window with the highest Procrustes statistic is the 338'th window.
 
 ```
 # sort -n -k 9 -r EUR_40_geo_summary.tsv | head -n 5
-349	349	chr6	5148477	        5171271	        100	100	4.515103	0.501472
-348	348	chr6	5139888	        5156689	        100	100	4.272556	0.469360
-953	953	chr6	14138948	14164974	100	100	4.929484	0.463763
-957	957	chr6	14209876	14256907	100	100	5.337761	0.458336
-820	820	chr6	11895729	11914405	100	100	4.414318	0.455818
+338	338	chr6	5143958	        5160652	        100	100	4.344203	0.477052
+2644	2644	chr6	33070367	33077781	100	100	6.126496	0.457799
+792	792	chr6	11896231	11916256	100	100	4.390031	0.455728
+2645	2645	chr6	33071990	33081144	100	100	5.335624	0.454846
+924	924	chr6	14209614	14261327	100	100	5.463414	0.453712
 ```
 
 We plot the first two axes of the 349'th window.
 
 ```
-Rscript lodestarPlots.R mds 6236 1 2 EUR_geo_windows.json EUR_labels.txt 
+Rscript lodestarPlots.R mds 338 1 2 EUR_40_geo_windows.json EUR_40_labels.txt
 ```
-![image](https://github.com/user-attachments/assets/925ed051-0dff-4e74-a2cd-36e95d11435f)
+![image](https://github.com/user-attachments/assets/7803cbe6-c907-4f4e-b43a-7e08c02d5ca2)
 
 ### Regions that Preserve Population Stratification
 
@@ -154,17 +154,17 @@ We visualize the genome-wide relatedness plot.
 ```
 Rscript lodestarPlots.R mds 0 1 2 EUR_40_windows.json EUR_40_labels.txt
 ```
-![image](https://github.com/user-attachments/assets/072cfe82-6a52-4e0d-8ceb-ea3bc516574d)
+![image](https://github.com/user-attachments/assets/39824a71-b8a8-49f9-9b52-7f8fc75f4de8)
 
 We locate the window most similar to the genome-wide plot of relatedness.
 
 ```
 # sort -n -k 9 -r EUR_40_summary.tsv | head -n 5
-2534	2534	chr6	32586015	32589375	100	100	4.642266	0.822563
-2526	2526	chr6	32574935	32577515	100	100	4.830272	0.809584
-2535	2535	chr6	32588114	32591287	100	100	4.662809	0.807939
-2512	2512	chr6	32549902	32550937	100	100	5.976544	0.806353
-2496	2496	chr6	32533757	32535042	100	100	5.616267	0.805768
+2440	2440	chr6	32585916	32589283	100	100	4.622124	0.813910
+2441	2441	chr6	32588047	32591230	100	100	4.556598	0.810852
+2432	2432	chr6	32574724	32576979	100	100	5.062935	0.810366
+2418	2418	chr6	32549760	32550726	100	100	5.870483	0.803557
+2403	2403	chr6	32533771	32535158	100	100	5.618021	0.799987
 ```
 
 ### Regions Lacking Structure
@@ -180,25 +180,25 @@ We graph sigma along the segment.
 ```
 Rscript lodestarPlots.R sigma EUR_40_windows.json
 ```
-![image](https://github.com/user-attachments/assets/e314fac5-6a56-4829-95b1-2b11ce31b361)
+![image](https://github.com/user-attachments/assets/a28c0d54-24b4-40be-b6c9-5cefb0387b23)
 
 We print the highest sigma values.
 
 ```
 # sort -n -k 8 -r EUR_40_summary.tsv | head -n 5
-134	134	chr6	32718907	32744889	1000	1000	20.351767	0.284114
-132	132	chr6	32669003	32692598	1000	1000	19.511704	0.413473
-115	115	chr6	31313193	31339750	1000	1000	19.446417	0.308889
-79	79	chr6	23678946	23865595	1000	1000	19.352739	0.339063
-128	128	chr6	32593801	32612056	1000	1000	19.172659	0.727174
+129	129	chr6	32714422	32739931	1000	1000	20.137545	0.284249
+111	111	chr6	31323985	31345185	1000	1000	19.835174	0.397637
+76	76	chr6	23674220	23863259	1000	1000	19.399148	0.332435
+127	127	chr6	32666705	32688947	1000	1000	19.113994	0.460472
+123	123	chr6	32588047	32607301	1000	1000	18.475815	0.761688
 ```
 
 We see the regions that lack structure are in the MHC-complex. We plot the window with the most variation.
 
 ```
-Rscript lodestarPlots.R mds 134 1 2 EUR_40_windows.json EUR_40_labels.txt
+Rscript lodestarPlots.R mds 129 1 2 EUR_40_windows.json EUR_40_labels.txt
 ```
-![image](https://github.com/user-attachments/assets/b2bf9a63-3db9-4cc4-9b09-31fed6cb65a1)
+![image](https://github.com/user-attachments/assets/7c0ae905-175b-4fa1-86b1-c8a2a3933df5)
 
 ### Inverted Segments
 
@@ -238,3 +238,12 @@ pseudoobscura. Molecular Ecology, 26(23), 6539-6562.
 ```
 
 ## Citation
+
+@article{smith2025evolutionary,
+  title={Evolutionary Influences on Local Patterns of Genetic Relatedness},
+  author={Smith, T Quinn and Rahman, Amatur and Schaeffer, Stephen W and Szpiech, Zachary A},
+  journal={bioRxiv},
+  pages={2025--05},
+  year={2025},
+  publisher={Cold Spring Harbor Laboratory}
+}
