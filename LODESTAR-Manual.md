@@ -239,6 +239,7 @@ pseudoobscura. Molecular Ecology, 26(23), 6539-6562.
 
 ## Citation
 
+```
 @article{smith2025evolutionary,
   title={Evolutionary Influences on Local Patterns of Genetic Relatedness},
   author={Smith, T Quinn and Rahman, Amatur and Schaeffer, Stephen W and Szpiech, Zachary A},
@@ -247,3 +248,4 @@ pseudoobscura. Molecular Ecology, 26(23), 6539-6562.
   year={2025},
   publisher={Cold Spring Harbor Laboratory}
 }
+```
