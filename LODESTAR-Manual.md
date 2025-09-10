@@ -129,21 +129,21 @@ We view the centered and normalized rectangular coordinates from EUR_40_target.t
 ```
 Rscript lodestarPlots.R targ 1 2 EUR_40_geo_windows.json EUR_40_labels.txt
 ```
-<img width="1753" height="1101" alt="image" src="https://github.com/user-attachments/assets/3a86173f-19f2-40f3-a5d9-e2017cc68b1b" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/3a86173f-19f2-40f3-a5d9-e2017cc68b1b" />
 
 We visualize the Procrustes statistic along the segment with the following command.
 
 ```
 Rscript lodestarPlots.R tvals EUR_40_geo_windows.json
 ```
-<img width="2893" height="1694" alt="image" src="https://github.com/user-attachments/assets/d15d532c-6411-4320-9c74-60289aba1284" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d15d532c-6411-4320-9c74-60289aba1284" />
 
 We visualize the p-values along the segment with the following command.
 
 ```
 Rscript lodestarPlots.R pvals EUR_40_geo.json
 ```
-<img width="2957" height="1706" alt="image" src="https://github.com/user-attachments/assets/eeb1ac96-8762-4c49-87ef-2ac89318928a" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/eeb1ac96-8762-4c49-87ef-2ac89318928a" />
 
 We can search for the most significant window with the following command.
 ```
@@ -156,7 +156,7 @@ We plot the first two axes of the 34'th window.
 ```
 Rscript lodestarPlots.R mds 338 1 2 EUR_40_geo_windows.json EUR_40_labels.txt
 ```
-<img width="1443" height="1102" alt="image" src="https://github.com/user-attachments/assets/23abbb61-cf77-4238-a6bc-fc25d09f848b" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/23abbb61-cf77-4238-a6bc-fc25d09f848b" />
 
 ### Regions that Preserve Population Stratification
 
@@ -173,7 +173,7 @@ We visualize the genome-wide relatedness plot.
 ```
 Rscript lodestarPlots.R mds 0 1 2 EUR_40_windows.json EUR_40_labels.txt
 ```
-<img width="1753" height="1123" alt="image" src="https://github.com/user-attachments/assets/1a71597c-4c94-4319-a578-adb8d6d3f628" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/1a71597c-4c94-4319-a578-adb8d6d3f628" />
 
 ### Regions Lacking Structure
 
@@ -188,14 +188,14 @@ We graph the proportion of captured variance along the segment.
 ```
 Rscript lodestarPlots.R var EUR_40.json
 ```
-<img width="2844" height="1650" alt="image" src="https://github.com/user-attachments/assets/566634d2-9d5d-4e1d-bc89-c2c14b70986f" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/566634d2-9d5d-4e1d-bc89-c2c14b70986f" />
 
 Plot the region with the highest proportion of captured variance. The 377'th block. Proportion of captured variance of 0.800377 and a Procrustes statistic of 0.155165. This suggests the presence of structure dissimilar to the genome-wide structure.
 
 ```
 Rscript lodestarPlots.R mds 377 1 2 EUR_40.json EUR_40_labels.txt
 ```
-<img width="1748" height="1110" alt="image" src="https://github.com/user-attachments/assets/1c28d780-a942-430d-ab1f-89ecfe262e29" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/1c28d780-a942-430d-ab1f-89ecfe262e29" />
 
 ### Inverted Segments
 
@@ -210,7 +210,7 @@ We see separation between the two populations in the plot; however, the inferred
 ```
 Rscript lodestarPlots.R axis 1 AR_ST_windows.json AR_ST_labels.txt 
 ``` 
-<img width="2943" height="1454" alt="image" src="https://github.com/user-attachments/assets/d364c400-4886-4922-ad54-5b1212f9ead4" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d364c400-4886-4922-ad54-5b1212f9ead4" />
 
 
 ### References
