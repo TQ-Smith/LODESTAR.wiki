@@ -119,7 +119,7 @@ We provide examples of **lodestar**'s major use cases. We provide two example VC
 We run **lodestar** in 1MB blocks.
 
 ```
-lodestar -i EUR_40_chr6.vcf.gz -o EUR_40_geo -w 100 -s 50 --threads 2 --target EUR_40_target.tsv
+lodestar -o EUR_40_geo -b 1000000 --threads 2 --target EUR_40_target.tsv  EUR_40_chr6.vcf.gz
 ```
 
 The resulting files are **EUR_40_geo.json** and **EUR_40_geo.tsv**. 
