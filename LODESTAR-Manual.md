@@ -160,11 +160,9 @@ We can search for the most significant window with the following command.
 We plot the first two axes of the 34'th window.
 
 ```
-Rscript lodestarPlots.R mds 338 1 2 EUR_40_geo_windows.json EUR_40_labels.txt
+Rscript lodestarPlots.R mds 34 1 2 EUR_40_geo.json EUR_40_labels.txt
 ```
-<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/23abbb61-cf77-4238-a6bc-fc25d09f848b" />
-
-
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d0607c4c-923a-48b3-ab3f-072c321f6b5e" />
 
 ### Regions that Preserve Population Stratification
 
