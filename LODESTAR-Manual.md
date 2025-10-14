@@ -8,7 +8,7 @@ The Pennsylvania State University
 
 ## Purpose
 
-The following manual outlines the major use cases of LODESTAR and is not meant to present novel results. For results and reasoning behind analyses, please refer to the LODESTAR's paper.
+The following manual outlines the major use cases of LODESTAR and is not meant to present novel results. For results and reasoning behind analyses, please refer to LODESTAR's paper.
 
 ## Building
 
