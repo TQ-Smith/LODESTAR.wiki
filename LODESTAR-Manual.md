@@ -58,11 +58,14 @@ Options:
    -h INT                  Number of loci in a haplotype.
                                Default 1.
    -b INT                  The block size in base pairs.
-                               Default 2MB.
+                               Default 2 Mb.
    -k INT                  Dimension to project samples into. Must be less than number of samples.
                                Default 2. Must be less than number of samples in VCF.
    -y file.tsv             A n-by-k tsv file containing user defined coordinates.
                                The set of points to use in Procrustes analysis
+   --geo                   If -y was used, then assume coordinates are (long, lat) in degrees and
+                               convert to rectangular coordinates, where R = 6371000, using
+                               (R * pi * sqrt(2) * long / 360, R * sqrt(2) * sin(lat))
    -t INT                  Number of threads to use in computation.
                                Default 1.
    -d INT                  Block is dropped if less than INT number of haplotypes are within block.
