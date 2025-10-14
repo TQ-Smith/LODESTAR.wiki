@@ -122,7 +122,12 @@ We provide examples of **lodestar**'s major use cases. We provide two example VC
 We run **lodestar** in 1MB blocks.
 
 ```
-lodestar -o EUR_40_geo -b 1000000 --threads 2 --target EUR_40_target.tsv  EUR_40_chr6.vcf.gz
+lodestar -o EUR_40_geo -b 1000000 -t 2 -y EUR_40_target.tsv  EUR_40_chr6.vcf.gz
+```
+
+If our target file was in longitude/latitude, then we could have run the following:
+```
+lodestar -o EUR_40_geo -b 1000000 -t 2 -y EUR_40_target.tsv --geo  EUR_40_chr6.vcf.gz
 ```
 
 The resulting files are **EUR_40_geo.json** and **EUR_40_geo.tsv**. 
@@ -172,7 +177,7 @@ Rscript lodestarPlots.R mds 34 1 2 EUR_40_geo.json EUR_40_labels.txt
 By default **LODESTAR** performs Procrustes analysis against the genome-wide plot of relatedness. This identifies windows that preserve population stratification. Working off of the example above, we locate windows that preserve stratification between our group of European samples.
 
 ```
-/bin/lodestar -o EUR_40 -b 1000000 --threads 2 EUR_40_chr6.vcf.gz
+/bin/lodestar -o EUR_40 -b 1000000 -t 2 EUR_40_chr6.vcf.gz
 ```
 
 The resulting files are **EUR_40.json** and **EUR_40.tsv**. 
@@ -191,7 +196,7 @@ Rscript lodestarPlots.R mds 0 1 2 EUR_40_windows.json EUR_40_labels.txt
 We change our block sizes to something more realistic.
 
 ```
-lodestar -o EUR_40 -b 50000 --threads 2 EUR_40_chr6.vcf.gz
+lodestar -o EUR_40 -b 50000 -t 2 EUR_40_chr6.vcf.gz
 ```
 
 We graph the proportion of captured variance along the segment.
