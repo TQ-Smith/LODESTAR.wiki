@@ -119,15 +119,10 @@ We provide examples of **lodestar**'s major use cases. We provide two example VC
 
 ### Genes that Mirror Geography
 
-We run **lodestar** in 1MB blocks.
+We run **lodestar** in 1MB blocks. Our target file is in longitude/latitude.
 
 ```
-lodestar -o EUR_40_geo -b 1000000 -t 2 -y EUR_40_target.tsv  EUR_40_chr6.vcf.gz
-```
-
-If our target file was in longitude/latitude, then we could have run the following:
-```
-lodestar -o EUR_40_geo -b 1000000 -t 2 -y EUR_40_target.tsv --geo  EUR_40_chr6.vcf.gz
+lodestar -o EUR_40_geo -b 1000000 -t 2 -y EUR_40_target.tsv  --geo EUR_40_chr6.vcf.gz
 ```
 
 The resulting files are **EUR_40_geo.json** and **EUR_40_geo.tsv**. 
