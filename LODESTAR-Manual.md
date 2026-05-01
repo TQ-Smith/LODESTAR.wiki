@@ -30,6 +30,7 @@ Ensure homebrew is install on macos. Then, install gcc:
 
 ```
 brew install gcc
+brew install gfortran
 ```
 
  Run command in LODESTAR directory:
