@@ -10,6 +10,13 @@ The Pennsylvania State University
 
 The following manual outlines the major use cases of LODESTAR and is not meant to present novel results. For results and reasoning behind analyses, please refer to LODESTAR's paper.
 
+## Install with Conda
+
+```
+conda install bioconda::lodestar
+lodestar
+```
+
 ## Building
 
 Precompiled executables are found in the **bin/** directory of the git repo.
@@ -40,13 +47,6 @@ make CC=$(ls /opt/homebrew/bin/ | grep '^gcc-..$') FC=gfortran CFLAGS="-c -Wall 
 ```
 
 The compiled executable will be in the **bin/** directory.
-
-### Install with Conda
-
-```
-conda install bioconda::lodestar
-lodestar
-```
 
 ## Options
 
