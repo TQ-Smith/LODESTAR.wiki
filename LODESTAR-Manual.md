@@ -19,7 +19,7 @@ Precompiled executables are found in the **bin/** directory of the git repo.
 Run command in LODESTAR directory:
 
 ```
-make
+make CC=gcc FC=gfortran CFLAGS="-c -Wall -g -I lib" LFLAGS="-g -o"
 ```
 
 The compiled executable will be in the **bin/** directory.
@@ -40,6 +40,13 @@ make CC=$(ls /opt/homebrew/bin/ | grep '^gcc-..$') FC=gfortran CFLAGS="-c -Wall 
 ```
 
 The compiled executable will be in the **bin/** directory.
+
+### Install with Conda
+
+```
+conda install bioconda::lodestar
+lodestar
+```
 
 ## Options
 
